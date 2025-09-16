@@ -27,3 +27,7 @@ export type IconSize =
   | '2xl'   // 64px
   | number  // Кастомный размер в пикселях
   | string; // Кастомный размер (например, '2rem', '100%')
+
+export type ScaleDirection = 'left-to-right' | 'right-to-left';
+
+export type ScaleColor = PredefinedColor | string;

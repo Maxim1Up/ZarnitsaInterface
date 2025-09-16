@@ -43,54 +43,59 @@ const Icon: React.FC<IconProps> = ({
         loadSvg(name);
     }, [name]);
 
-    const getColor = (colorValue: PredefinedColor | string): string => {
+    const getColorClass = (colorValue: PredefinedColor | string): string => {
         const colorMap: Record<PredefinedColor, string> = {
-            primary: '#3b82f6',
-            secondary: '#6b7280',
-            success: '#10b981',
-            warning: '#f59e0b',
-            error: '#ef4444',
-            info: '#06b6d4',
-            white: '#ffffff',
-            black: '#000000',
-            gray: '#6b7280',
-            red: '#ef4444',
-            green: '#10b981',
-            blue: '#3b82f6',
-            yellow: '#f59e0b',
-            purple: '#8b5cf6',
-            pink: '#ec4899',
-            orange: '#f97316',
+            primary: 'text-blue-500',
+            secondary: 'text-gray-500',
+            success: 'text-green-500',
+            warning: 'text-yellow-500',
+            error: 'text-red-500',
+            info: 'text-cyan-500',
+            white: 'text-white',
+            black: 'text-black',
+            gray: 'text-gray-500',
+            red: 'text-red-500',
+            green: 'text-green-500',
+            blue: 'text-blue-500',
+            yellow: 'text-yellow-500',
+            purple: 'text-purple-500',
+            pink: 'text-pink-500',
+            orange: 'text-orange-500',
         };
 
-        return colorMap[colorValue as PredefinedColor] || colorValue;
+        return colorMap[colorValue as PredefinedColor] || 'text-current';
     };
 
-    const getSize = (sizeValue: IconSize): string => {
-        if (typeof sizeValue === 'number') {
-            return `${sizeValue}px`;
-        }
-
+    const getSizeClass = (sizeValue: IconSize): string => {
         if (typeof sizeValue === 'string' && !sizeValue.includes('px') && !sizeValue.includes('%') && !sizeValue.includes('rem') && !sizeValue.includes('em')) {
             const sizeMap: Record<string, string> = {
-                xs: '12px',
-                sm: '16px',
-                md: '24px',
-                lg: '32px',
-                xl: '48px',
-                '2xl': '64px',
+                xs: 'w-3 h-3',
+                sm: 'w-4 h-4',
+                md: 'w-6 h-6',
+                lg: 'w-8 h-8',
+                xl: 'w-12 h-12',
+                '2xl': 'w-16 h-16',
             };
-            return sizeMap[sizeValue] || sizeValue;
+            return sizeMap[sizeValue] || 'w-6 h-6';
         }
 
-        return sizeValue;
+        return 'w-6 h-6'; // fallback для кастомных размеров
     };
 
-    const iconStyle: React.CSSProperties = {
-        width: getSize(size),
-        height: getSize(size),
-        color: getColor(color),
-        cursor: onClick ? 'pointer' : 'default',
+    const getSizeStyle = (sizeValue: IconSize): React.CSSProperties => {
+        if (typeof sizeValue === 'number') {
+            return { width: `${sizeValue}px`, height: `${sizeValue}px` };
+        }
+
+        if (typeof sizeValue === 'string' && (sizeValue.includes('px') || sizeValue.includes('%') || sizeValue.includes('rem') || sizeValue.includes('em'))) {
+            return { width: sizeValue, height: sizeValue };
+        }
+
+        return {};
+    };
+
+    const getCursorClass = (): string => {
+        return onClick ? 'cursor-pointer' : 'cursor-default';
     };
 
     const handleClick = () => {
@@ -119,8 +124,8 @@ const Icon: React.FC<IconProps> = ({
 
     return (
         <svg
-            style={iconStyle}
-            className={className}
+            className={`${getSizeClass(size)} ${getColorClass(color)} ${getCursorClass()} ${className}`}
+            style={getSizeStyle(size)}
             onClick={handleClick}
             viewBox={viewBox}
             fill="currentColor"
