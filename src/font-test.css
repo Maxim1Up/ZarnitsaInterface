@@ -1,0 +1,16 @@
+/* Тест загрузки шрифта Varsity */
+@font-face {
+    font-family: 'VarsityTest';
+    src: url('./assets/fonts/varsity_regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+.test-varsity {
+    font-family: 'VarsityTest', 'Arial Black', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
