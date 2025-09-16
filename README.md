@@ -3,6 +3,9 @@
 
 Компоненты интерфейса с таймерами, шкалами прогресса и флагами команд.
 
+<img width="2147" height="1071" alt="image" src="https://github.com/user-attachments/assets/7f9ad227-4d53-43bd-a339-27956290bae9" />
+
+
 ## Компоненты
 
 ### 1. Icon
