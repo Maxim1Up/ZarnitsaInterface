@@ -26,7 +26,7 @@ const Scale: React.FC<ScaleProps> = ({
     trackColor = 'gray',
     trackBorder = 'none',
     sliderColor = 'white',
-    sliderBorder = '2px solid #60a5fa'
+    sliderBorder = '2px solid rgb(63, 199, 84)'
 }) => {
     const getColorClass = (colorValue: ScaleColor): string => {
         const colorMap: Record<string, string> = {
