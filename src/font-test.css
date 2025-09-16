@@ -1,4 +1,3 @@
-/* Тест загрузки шрифта Varsity */
 @font-face {
     font-family: 'VarsityTest';
     src: url('./assets/fonts/varsity_regular.ttf') format('truetype');
